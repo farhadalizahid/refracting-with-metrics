@@ -1,46 +1,56 @@
-# TODO: This is legacy code with high complexity - DO NOT MODIFY YET
+"""
+Legacy order calculator (intentionally messy: deeply nested conditions).
+This is the "before" version used for the refactoring lab.
+"""
+
 
 def calculate_total(items, discount_code, customer_type, is_holiday):
     total = 0
     for item in items:
-        if item['category'] == 'electronics':
-            if item['price'] > 1000:
-                if customer_type == 'premium':
-                    if is_holiday:
-                        total += item['price'] * 0.7
-                    else:
-                        total += item['price'] * 0.8
+        category = item.get('category')
+        if category == 'electronics':
+            if customer_type == 'premium':
+                if is_holiday:
+                    total += item['price'] * 0.80
                 else:
-                    if is_holiday:
-                        total += item['price'] * 0.85
-                    else:
-                        total += item['price'] * 0.9
+                    total += item['price'] * 0.85
             else:
-                if customer_type == 'premium':
-                    total += item['price'] * 0.9
-                else:
-                    total += item['price'] * 0.95
-        elif item['category'] == 'clothing':
-            if discount_code == 'SUMMER':
-                if customer_type == 'premium':
-                    total += item['price'] * 0.6
-                else:
-                    total += item['price'] * 0.7
-            else:
-                if customer_type == 'premium':
+                if is_holiday:
                     total += item['price'] * 0.85
                 else:
-                    total += item['price'] * 0.9
-        else:
-            if discount_code:
-                total += item['price'] * 0.9
+                    total += item['price'] * 0.90
+        elif category == 'clothing':
+            if customer_type == 'premium':
+                if is_holiday:
+                    total += item['price'] * 0.75
+                else:
+                    total += item['price'] * 0.80
             else:
-                total += item['price']
-    
+                if is_holiday:
+                    total += item['price'] * 0.80
+                else:
+                    total += item['price'] * 0.85
+        else:
+            if customer_type == 'premium':
+                if is_holiday:
+                    total += item['price'] * 0.85
+                else:
+                    total += item['price'] * 0.90
+            else:
+                if is_holiday:
+                    total += item['price'] * 0.90
+                else:
+                    total += item['price'] * 0.95
+
     if discount_code == 'VIP20':
         total = total * 0.8
-    
+    else:
+        if discount_code == 'SUMMER':
+            total = total * 0.9
+        else:
+            total = total
     return total
+
 
 def process_order(order_data):
     if order_data:
@@ -51,7 +61,7 @@ def process_order(order_data):
                         order_data['items'],
                         order_data.get('discount_code'),
                         order_data['customer'].get('type'),
-                        order_data.get('is_holiday', False)
+                        order_data.get('is_holiday', False),
                     )
                     return result
                 else:
@@ -62,3 +72,7 @@ def process_order(order_data):
             return None
     else:
         return None
+
+
+# Name used by test_performance.py
+legacy_calc = calculate_total

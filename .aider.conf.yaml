@@ -1,0 +1,5 @@
+# Aider configuration for safe refactoring
+auto-commits: false
+dirty-commits: false
+attribute-author: true
+attribute-committer: false
